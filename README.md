@@ -167,4 +167,4 @@ Les données sont enregistrées dans le dossier `data/`. Pour repartir de zéro,
 
 ## Auteure
 
-- Nom Complet : Nouhaila Azendoure - étudiante en développement logiciel et applicatif ENSA-Agadir
+- Nom Complet : Nouhaila Azendoure - Étudiante en développement logiciel et applicatif ENSA-Agadir
