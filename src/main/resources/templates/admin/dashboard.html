@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Administration')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="banner">
+    <div>
+        <h1>Espace administrateur</h1>
+        <p>Vue d'ensemble de la plateforme BloodConnect.</p>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat"><div class="stat-icon"><i class="bi bi-people-fill"></i></div><div class="number" th:text="${donorCount}">0</div><div class="label">donneurs</div></div>
+    <div class="stat"><div class="stat-icon"><i class="bi bi-hospital"></i></div><div class="number" th:text="${approvedCenters}">0</div><div class="label">centres validés</div></div>
+    <div class="stat"><div class="stat-icon"><i class="bi bi-hourglass-split"></i></div><div class="number" th:text="${pendingCenters}">0</div><div class="label">centres en attente</div></div>
+    <div class="stat"><div class="stat-icon"><i class="bi bi-calendar-event"></i></div><div class="number" th:text="${campaignCount}">0</div><div class="label">campagnes</div></div>
+    <div class="stat"><div class="stat-icon"><i class="bi bi-card-checklist"></i></div><div class="number" th:text="${reservationCount}">0</div><div class="label">réservations</div></div>
+</div>
+
+<h2 class="section-title">Gestion</h2>
+<div class="grid">
+    <a class="action-card" th:href="@{/admin/centers}">
+        <div class="icon"><i class="bi bi-hospital"></i></div>
+        <h3>Valider les centres</h3>
+        <p>Approuver ou suspendre les centres de collecte.</p>
+    </a>
+    <a class="action-card" th:href="@{/admin/users}">
+        <div class="icon"><i class="bi bi-people"></i></div>
+        <h3>Gérer les utilisateurs</h3>
+        <p>Activer ou désactiver des comptes.</p>
+    </a>
+    <a class="action-card" th:href="@{/admin/campaigns}">
+        <div class="icon"><i class="bi bi-shield-check"></i></div>
+        <h3>Modérer les campagnes</h3>
+        <p>Masquer ou supprimer des campagnes.</p>
+    </a>
+</div>
+</main>
+</body>
+</html>

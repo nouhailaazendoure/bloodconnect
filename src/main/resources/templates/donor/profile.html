@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Mon profil')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="card form-card">
+    <h2>Mon profil</h2>
+    <form th:action="@{/donor/profile}" th:object="${form}" method="post">
+        <label for="fullName">Nom complet</label>
+        <input type="text" id="fullName" th:field="*{fullName}">
+        <span class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+
+        <label for="city">Ville</label>
+        <input type="text" id="city" th:field="*{city}">
+        <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+
+        <label for="phone">Téléphone</label>
+        <input type="text" id="phone" th:field="*{phone}">
+
+        <label for="bloodGroup">Groupe sanguin (facultatif)</label>
+        <select id="bloodGroup" th:field="*{bloodGroup}">
+            <option value="">Je ne sais pas</option>
+            <option th:each="g : ${bloodGroups}" th:value="${g}" th:text="${g}">A+</option>
+        </select>
+        <div class="form-actions">
+            <button type="submit" class="btn">Enregistrer</button>
+                    <a th:href="@{/donor/dashboard}" class="btn btn-gray">Annuler</a>
+        </div>
+    </form>
+</div>
+</main>
+</body>
+</html>

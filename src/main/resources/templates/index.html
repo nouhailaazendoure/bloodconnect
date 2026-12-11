@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Accueil')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-drop"><i class="bi bi-droplet-fill"></i></div>
+        <h1>Donnez votre sang, sauvez des vies</h1>
+        <p>BloodConnect met en relation les donneurs volontaires et les centres de collecte. Trouvez une campagne près de chez vous et réservez votre place en quelques clics.</p>
+        <a th:href="@{/campaigns}" class="btn btn-white">Voir les campagnes</a>
+        <a th:href="@{/register}" class="btn btn-outline" sec:authorize="!isAuthenticated()">Créer un compte</a>
+    </div>
+</section>
+
+<div class="container stats-band">
+    <div class="stats">
+        <div class="stat"><div class="stat-icon"><i class="bi bi-calendar-event"></i></div><div class="number" th:text="${campaignCount}">0</div><div class="label">campagnes à venir</div></div>
+        <div class="stat"><div class="stat-icon"><i class="bi bi-hospital"></i></div><div class="number" th:text="${centerCount}">0</div><div class="label">centres partenaires</div></div>
+        <div class="stat"><div class="stat-icon"><i class="bi bi-people-fill"></i></div><div class="number" th:text="${donorCount}">0</div><div class="label">donneurs inscrits</div></div>
+    </div>
+</div>
+
+<main class="container">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <h2 class="section-title">Prochaines campagnes</h2>
+    <div th:if="${#lists.isEmpty(campaigns)}" class="empty">
+        <div class="icon"><i class="bi bi-inbox"></i></div>
+        <p>Aucune campagne prévue pour le moment.</p>
+    </div>
+    <div class="grid">
+        <th:block th:each="c : ${campaigns}">
+            <div th:replace="~{fragments/layout :: campaignCard(${c})}"></div>
+        </th:block>
+    </div>
+    <p style="margin-top:18px;"><a th:href="@{/campaigns}">Voir toutes les campagnes <i class="bi bi-arrow-right"></i></a></p>
+
+    <h2 class="section-title">Comment ça marche ?</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Créez un compte</h3>
+            <p>Inscrivez-vous gratuitement en tant que donneur.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Choisissez une campagne</h3>
+            <p>Recherchez par ville et consultez les dates et lieux.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Réservez votre place</h3>
+            <p>Réservez en un clic et retrouvez votre historique.</p>
+        </div>
+    </div>
+
+    <div class="cta" sec:authorize="!isAuthenticated()">
+        <h2>Prêt(e) à donner ?</h2>
+        <p>Rejoignez BloodConnect et participez à la prochaine collecte.</p>
+        <a th:href="@{/register}" class="btn">Je m'inscris</a>
+    </div>
+
+    <p class="note">L'éligibilité au don est vérifiée par les professionnels de santé sur place, pas par cette application.</p>
+</main>
+</body>
+</html>

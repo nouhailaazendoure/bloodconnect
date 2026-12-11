@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Centres')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="page-header">
+    <h1>Centres de collecte</h1>
+</div>
+<form th:action="@{/centers}" method="get" class="search-form">
+    <input type="text" name="city" th:value="${city}" placeholder="Rechercher par ville">
+    <button type="submit" class="btn">Rechercher</button>
+    <a th:if="${city}" th:href="@{/centers}" class="btn btn-gray">Effacer</a>
+</form>
+
+<div th:if="${#lists.isEmpty(centers)}" class="empty">
+    <div class="icon"><i class="bi bi-search"></i></div>
+    <p>Aucun centre trouvé.</p>
+</div>
+<div class="grid">
+    <div class="card center-card" th:each="c : ${centers}">
+        <div class="center-icon"><i class="bi bi-hospital"></i></div>
+        <h3 th:text="${c.name}">Centre</h3>
+        <p class="meta"><i class="bi bi-geo-alt-fill"></i> <span th:text="${c.address}">Adresse</span>, <span th:text="${c.city}">Ville</span></p>
+        <p class="meta" th:if="${c.phone}"><i class="bi bi-telephone-fill"></i> <span th:text="${c.phone}">0600000000</span></p>
+        <p th:if="${c.description}" th:text="${c.description}">Description</p>
+    </div>
+</div>
+</main>
+</body>
+</html>

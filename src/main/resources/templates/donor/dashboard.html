@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Espace donneur')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="banner">
+    <div>
+        <h1>Bonjour <span th:text="${user.fullName}">Nom</span></h1>
+        <p>Merci pour votre engagement, chaque don compte.</p>
+        <div class="chips">
+            <span class="chip"><i class="bi bi-geo-alt-fill"></i> <span th:text="${user.city}">Ville</span></span>
+            <span class="chip" th:if="${user.bloodGroup}"><i class="bi bi-droplet-fill"></i> <span th:text="${user.bloodGroup}">O+</span></span>
+        </div>
+    </div>
+    <div class="actions">
+        <a th:href="@{/campaigns}" class="btn btn-small">Voir les campagnes</a>
+        <a th:href="@{/donor/profile}" class="btn btn-gray btn-small">Modifier mon profil</a>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat"><div class="stat-icon"><i class="bi bi-card-checklist"></i></div><div class="number" th:text="${#lists.size(reservations)}">0</div><div class="label">réservations au total</div></div>
+    <div class="stat"><div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div><div class="number" th:text="${#lists.size(reservations.?[status.name() == 'CONFIRMED'])}">0</div><div class="label">réservations actives</div></div>
+</div>
+
+<h2 class="section-title">Mes réservations</h2>
+<div th:if="${#lists.isEmpty(reservations)}" class="empty">
+    <div class="icon"><i class="bi bi-droplet-fill"></i></div>
+    <p>Vous n'avez encore aucune réservation.</p>
+    <a th:href="@{/campaigns}" class="btn btn-small">Découvrir les campagnes</a>
+</div>
+<div class="table-wrap" th:unless="${#lists.isEmpty(reservations)}">
+    <table>
+        <thead>
+            <tr><th>Campagne</th><th>Centre</th><th>Date</th><th>Statut</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="r : ${reservations}">
+                <td><a th:href="@{/campaigns/{id}(id=${r.campaign.id})}" th:text="${r.campaign.title}">Titre</a></td>
+                <td th:text="${r.campaign.center.name}">Centre</td>
+                <td th:text="${#temporals.format(r.campaign.date, 'dd/MM/yyyy')}">01/01/2026</td>
+                <td>
+                    <span class="badge" th:classappend="${r.status.name() == 'CONFIRMED'} ? 'badge-green' : 'badge-red'"
+                          th:text="${r.status.name() == 'CONFIRMED'} ? 'Confirmée' : 'Annulée'">Statut</span>
+                </td>
+                <td>
+                    <form th:if="${r.status.name() == 'CONFIRMED' and !r.campaign.past}"
+                          th:action="@{/donor/cancel/{id}(id=${r.id})}" method="post"
+                          onsubmit="return confirm('Annuler cette réservation ?');">
+                        <button type="submit" class="btn btn-small btn-gray">Annuler</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' - BloodConnect'">BloodConnect</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap-icons/bootstrap-icons.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar" class="navbar">
+    <div class="container nav-inner">
+        <a th:href="@{/}" class="brand">
+            <svg class="logo" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z" fill="currentColor"/></svg>
+            BloodConnect
+        </a>
+        <div class="nav-links">
+            <a th:href="@{/campaigns}">Campagnes</a>
+            <a th:href="@{/centers}">Centres</a>
+            <th:block sec:authorize="isAuthenticated()">
+                <a th:href="@{/dashboard}">Mon espace</a>
+                <form th:action="@{/logout}" method="post" class="inline-form">
+                    <button type="submit" class="btn-link">Déconnexion</button>
+                </form>
+            </th:block>
+            <th:block sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}">Connexion</a>
+                <a th:href="@{/register}" class="btn btn-small">Inscription</a>
+            </th:block>
+        </div>
+    </div>
+</nav>
+
+<div th:fragment="flash">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+</div>
+
+
+<div th:fragment="campaignCard(c)" class="campaign-card">
+    <div class="campaign-date">
+        <span class="day" th:text="${#temporals.format(c.date, 'dd')}">10</span>
+        <span class="month" th:text="${#temporals.format(c.date, 'MMM')}">DEC</span>
+    </div>
+    <div class="campaign-body">
+        <h3 th:text="${c.title}">Titre</h3>
+        <p class="meta"><i class="bi bi-hospital"></i> <span th:text="${c.center.name}">Centre</span></p>
+        <p class="meta"><i class="bi bi-geo-alt-fill"></i> <span th:text="${c.city}">Ville</span> — <span th:text="${c.address}">Adresse</span></p>
+        <p class="meta"><i class="bi bi-clock"></i> <span th:text="${#temporals.format(c.startTime, 'HH:mm')}">09:00</span>
+            - <span th:text="${#temporals.format(c.endTime, 'HH:mm')}">15:00</span></p>
+        <div class="progress">
+            <div class="progress-bar" th:style="'width:' + ${c.capacity > 0 ? c.reservedCount * 100 / c.capacity : 0} + '%'"></div>
+        </div>
+        <p class="places">
+            <span class="badge" th:classappend="${c.full} ? 'badge-red' : 'badge-green'"
+                  th:text="${c.full} ? 'Complet' : (${c.availablePlaces} + ' places restantes')">Places</span>
+        </p>
+        <a th:href="@{/campaigns/{id}(id=${c.id})}" class="btn btn-small">Voir les détails</a>
+    </div>
+</div>
+
+</body>
+</html>

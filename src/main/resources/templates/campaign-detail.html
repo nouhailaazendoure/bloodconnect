@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Détail de la campagne')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<p><a th:href="@{/campaigns}"><i class="bi bi-arrow-left"></i> Retour aux campagnes</a></p>
+
+<div class="detail-layout">
+    <div class="card">
+        <h1 class="detail-title" th:text="${campaign.title}">Titre</h1>
+        <p class="muted">Organisée par <strong th:text="${campaign.center.name}">Centre</strong></p>
+        <p th:if="${campaign.description}" th:text="${campaign.description}">Description</p>
+
+        <div class="info-list">
+            <p><i class="bi bi-calendar-event"></i> <strong th:text="${#temporals.format(campaign.date, 'dd/MM/yyyy')}">01/01/2026</strong></p>
+            <p><i class="bi bi-clock"></i> De <span th:text="${#temporals.format(campaign.startTime, 'HH:mm')}">09:00</span>
+               à <span th:text="${#temporals.format(campaign.endTime, 'HH:mm')}">15:00</span></p>
+            <p><i class="bi bi-geo-alt-fill"></i> <span th:text="${campaign.address}">Adresse</span>, <span th:text="${campaign.city}">Ville</span></p>
+            <p th:if="${campaign.center.phone}"><i class="bi bi-telephone-fill"></i> <span th:text="${campaign.center.phone}">0600000000</span></p>
+        </div>
+
+        <p class="muted">L'éligibilité au don est vérifiée par le personnel médical le jour de la collecte.</p>
+    </div>
+
+    <div class="card side-box">
+        <div class="big" th:text="${campaign.availablePlaces}">0</div>
+        <p class="muted">places restantes sur <span th:text="${campaign.capacity}">0</span></p>
+        <div class="progress">
+            <div class="progress-bar" th:style="'width:' + ${campaign.capacity > 0 ? campaign.reservedCount * 100 / campaign.capacity : 0} + '%'"></div>
+        </div>
+
+        <div th:if="${campaign.past}" class="alert alert-info">Cette campagne est terminée.</div>
+
+        <div th:unless="${campaign.past}">
+            <div sec:authorize="hasRole('DONOR')">
+                <div th:if="${alreadyReserved}" class="alert alert-success">Vous êtes inscrit(e) <i class="bi bi-check-circle-fill"></i></div>
+                <p th:if="${!alreadyReserved and campaign.full}"><span class="badge badge-red">Complet</span></p>
+                <form th:if="${!alreadyReserved and !campaign.full}"
+                      th:action="@{/donor/reserve/{id}(id=${campaign.id})}" method="post">
+                    <button type="submit" class="btn btn-block">Réserver ma place</button>
+                </form>
+            </div>
+            <div sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}" class="btn btn-block">Se connecter pour réserver</a>
+                <p class="muted" style="margin-top:10px;">Pas de compte ? <a th:href="@{/register}">Inscrivez-vous</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+</body>
+</html>

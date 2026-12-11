@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Erreur')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+    <div class="card form-card">
+        <h2>Oups, une erreur est survenue</h2>
+        <p th:if="${status == 404}">La page demandée est introuvable.</p>
+        <p th:if="${status == 403}">Vous n'avez pas accès à cette page.</p>
+        <p th:if="${status != 404 and status != 403}">Quelque chose s'est mal passé. Réessayez plus tard.</p>
+        <a th:href="@{/}" class="btn">Retour à l'accueil</a>
+    </div>
+</main>
+</body>
+</html>

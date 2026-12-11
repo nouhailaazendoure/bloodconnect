@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Campagne')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="card form-card">
+    <h2 th:text="${pageTitle}">Campagne</h2>
+    <form th:action="@{${formAction}}" th:object="${form}" method="post">
+        <label for="title">Titre</label>
+        <input type="text" id="title" th:field="*{title}">
+        <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+
+        <label for="description">Description</label>
+        <textarea id="description" rows="3" th:field="*{description}"></textarea>
+        <span class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+
+        <label for="date">Date</label>
+        <input type="date" id="date" th:field="*{date}">
+        <span class="error" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></span>
+
+        <div class="row">
+            <div>
+                <label for="startTime">Début</label>
+                <input type="time" id="startTime" th:field="*{startTime}">
+                <span class="error" th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}"></span>
+            </div>
+            <div>
+                <label for="endTime">Fin</label>
+                <input type="time" id="endTime" th:field="*{endTime}">
+                <span class="error" th:if="${#fields.hasErrors('endTime')}" th:errors="*{endTime}"></span>
+            </div>
+        </div>
+
+        <label for="city">Ville</label>
+        <input type="text" id="city" th:field="*{city}">
+        <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+
+        <label for="address">Adresse du lieu</label>
+        <input type="text" id="address" th:field="*{address}">
+        <span class="error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+
+        <label for="capacity">Nombre de places</label>
+        <input type="number" id="capacity" th:field="*{capacity}">
+        <span class="error" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></span>
+        <div class="form-actions">
+            <button type="submit" class="btn">Enregistrer</button>
+                    <a th:href="@{/center/dashboard}" class="btn btn-gray">Annuler</a>
+        </div>
+    </form>
+</div>
+</main>
+</body>
+</html>

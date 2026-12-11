@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Modération')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="page-header">
+    <h1>Modération des campagnes</h1>
+    <a th:href="@{/admin/dashboard}" class="btn btn-gray btn-small"><i class="bi bi-arrow-left"></i> Retour</a>
+</div>
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>Titre</th><th>Centre</th><th>Date</th><th>Visibilité</th><th>Actions</th></tr></thead>
+        <tbody>
+            <tr th:each="c : ${campaigns}">
+                <td th:text="${c.title}">Titre</td>
+                <td th:text="${c.center.name}">Centre</td>
+                <td th:text="${#temporals.format(c.date, 'dd/MM/yyyy')}">01/01/2026</td>
+                <td>
+                    <span class="badge" th:classappend="${c.active} ? 'badge-green' : 'badge-orange'"
+                          th:text="${c.active} ? 'Visible' : 'Masquée'">Visible</span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <form th:action="@{/admin/campaigns/{id}/toggle(id=${c.id})}" method="post">
+                            <button type="submit" class="btn btn-small btn-gray"
+                                    th:text="${c.active} ? 'Masquer' : 'Afficher'">Action</button>
+                        </form>
+                        <form th:action="@{/admin/campaigns/{id}/delete(id=${c.id})}" method="post"
+                              onsubmit="return confirm('Supprimer cette campagne ?');">
+                            <button type="submit" class="btn btn-small">Supprimer</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</main>
+</body>
+</html>

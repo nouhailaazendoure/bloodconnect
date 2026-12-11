@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Espace centre')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="banner">
+    <div>
+        <h1 th:text="${center.name}">Centre</h1>
+        <p><i class="bi bi-geo-alt-fill"></i> <span th:text="${center.address}">Adresse</span>, <span th:text="${center.city}">Ville</span></p>
+        <div class="chips">
+            <span class="chip" th:if="${center.approved}"><i class="bi bi-check-circle-fill"></i> Centre validé</span>
+            <span class="chip" th:if="${!center.approved}"><i class="bi bi-hourglass-split"></i> En attente de validation</span>
+        </div>
+    </div>
+    <div class="actions">
+        <a th:href="@{/center/campaigns/new}" class="btn btn-small">+ Nouvelle campagne</a>
+        <a th:href="@{/center/profile}" class="btn btn-gray btn-small">Modifier le profil</a>
+    </div>
+</div>
+
+<div th:if="${!center.approved}" class="alert alert-info">
+    Votre centre doit être validé par un administrateur avant de pouvoir publier des campagnes.
+</div>
+
+<div class="stats">
+    <div class="stat"><div class="stat-icon"><i class="bi bi-calendar-event"></i></div><div class="number" th:text="${#lists.size(campaigns)}">0</div><div class="label">campagnes</div></div>
+    <div class="stat"><div class="stat-icon"><i class="bi bi-people-fill"></i></div><div class="number" th:text="${totalReserved}">0</div><div class="label">réservations</div></div>
+    <div class="stat"><div class="stat-icon"><i class="bi bi-ticket-perforated"></i></div><div class="number" th:text="${totalPlaces}">0</div><div class="label">places proposées</div></div>
+    <div class="stat"><div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div><div class="number"><span th:text="${fillRate}">0</span> %</div><div class="label">taux de remplissage</div></div>
+</div>
+
+<h2 class="section-title">Mes campagnes</h2>
+<div th:if="${#lists.isEmpty(campaigns)}" class="empty">
+    <div class="icon"><i class="bi bi-inbox"></i></div>
+    <p>Aucune campagne pour le moment.</p>
+</div>
+<div class="table-wrap" th:unless="${#lists.isEmpty(campaigns)}">
+    <table>
+        <thead>
+            <tr><th>Titre</th><th>Date</th><th>Places</th><th>Statut</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${campaigns}">
+                <td th:text="${c.title}">Titre</td>
+                <td th:text="${#temporals.format(c.date, 'dd/MM/yyyy')}">01/01/2026</td>
+                <td><span th:text="${c.reservedCount}">0</span> / <span th:text="${c.capacity}">0</span></td>
+                <td>
+                    <span th:if="${!c.active}" class="badge badge-orange">Masquée par l'admin</span>
+                    <span th:if="${c.active and c.past}" class="badge">Terminée</span>
+                    <span th:if="${c.active and !c.past}" class="badge badge-green">Active</span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <a th:href="@{/center/campaigns/{id}/reservations(id=${c.id})}" class="btn btn-small btn-gray">Inscrits</a>
+                        <a th:href="@{/center/campaigns/{id}/edit(id=${c.id})}" class="btn btn-small btn-green">Modifier</a>
+                        <form th:action="@{/center/campaigns/{id}/delete(id=${c.id})}" method="post"
+                              onsubmit="return confirm('Supprimer cette campagne et ses réservations ?');">
+                            <button type="submit" class="btn btn-small">Supprimer</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</main>
+</body>
+</html>

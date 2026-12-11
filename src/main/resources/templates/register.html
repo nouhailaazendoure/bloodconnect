@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Inscription')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container">
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="auth-wrap">
+    <div class="auth-head">
+        <svg class="logo" viewBox="0 0 24 24"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z" fill="currentColor"/></svg>
+        <h2>Créer un compte</h2>
+        <p>Rejoignez BloodConnect en quelques secondes</p>
+    </div>
+    <div class="card form-card">
+        <form th:action="@{/register}" th:object="${form}" method="post">
+
+            <label>Je suis :</label>
+            <div class="role-choice">
+                <label class="role-option"><input type="radio" th:field="*{role}" value="DONOR" onchange="toggleCenter()"> <span><i class="bi bi-droplet-fill"></i> Donneur</span></label>
+                <label class="role-option"><input type="radio" th:field="*{role}" value="CENTER" onchange="toggleCenter()"> <span><i class="bi bi-hospital"></i> Centre de collecte</span></label>
+            </div>
+
+            <label for="fullName">Nom complet</label>
+            <input type="text" id="fullName" th:field="*{fullName}">
+            <span class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" th:field="*{email}">
+            <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+
+            <div class="row">
+                <div>
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" th:field="*{password}">
+                    <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+                </div>
+                <div>
+                    <label for="confirmPassword">Confirmation</label>
+                    <input type="password" id="confirmPassword" th:field="*{confirmPassword}">
+                    <span class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label for="city">Ville</label>
+                    <input type="text" id="city" th:field="*{city}">
+                    <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+                </div>
+                <div>
+                    <label for="phone">Téléphone (facultatif)</label>
+                    <input type="text" id="phone" th:field="*{phone}">
+                </div>
+            </div>
+
+            <div id="donorFields">
+                <label for="bloodGroup">Groupe sanguin (facultatif)</label>
+                <select id="bloodGroup" th:field="*{bloodGroup}">
+                    <option value="">Je ne sais pas</option>
+                    <option th:each="g : ${bloodGroups}" th:value="${g}" th:text="${g}">A+</option>
+                </select>
+            </div>
+
+            <div id="centerFields" style="display:none;">
+                <label for="centerName">Nom du centre</label>
+                <input type="text" id="centerName" th:field="*{centerName}">
+                <span class="error" th:if="${#fields.hasErrors('centerName')}" th:errors="*{centerName}"></span>
+
+                <label for="centerAddress">Adresse du centre</label>
+                <input type="text" id="centerAddress" th:field="*{centerAddress}">
+                <span class="error" th:if="${#fields.hasErrors('centerAddress')}" th:errors="*{centerAddress}"></span>
+
+                <p class="muted" style="margin-top:10px;">Votre centre sera visible après validation par un administrateur.</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-block">S'inscrire</button>
+            </div>
+        </form>
+    </div>
+    <p class="auth-foot">Déjà un compte ? <a th:href="@{/login}">Connectez-vous</a></p>
+</div>
+
+<script>
+    function toggleCenter() {
+        var isCenter = document.querySelector('input[name="role"]:checked').value === 'CENTER';
+        document.getElementById('centerFields').style.display = isCenter ? 'block' : 'none';
+        document.getElementById('donorFields').style.display = isCenter ? 'none' : 'block';
+    }
+    toggleCenter();
+</script>
+</main>
+</body>
+</html>

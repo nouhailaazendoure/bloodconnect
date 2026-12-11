@@ -1,0 +1,17 @@
+target/
+!.mvn/wrapper/maven-wrapper.properties
+
+data/
+*.mv.db
+*.trace.db
+
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+*.log
+.DS_Store
